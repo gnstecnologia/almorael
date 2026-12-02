@@ -3,19 +3,25 @@
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (window.gsap) {
-    if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-    initAnimations();
-  }
-
-  if (window.THREE) {
-    initLED();
-  } else {
-    fallbackPanel();
-  }
-
   initForm();
   initFAQ();
+
+  try {
+    if (window.gsap) {
+      if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+      initAnimations();
+    }
+  } catch (e) { /* animações não devem derrubar o restante */ }
+
+  try {
+    if (window.THREE) {
+      initLED();
+    } else {
+      fallbackPanel();
+    }
+  } catch (e) {
+    fallbackPanel();
+  }
 
   /* ---------- GSAP ---------- */
   function initAnimations() {
@@ -88,6 +94,11 @@
     try {
       LED.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     } catch (e) {
+      fallbackPanel();
+      return;
+    }
+    // WebGL context nulo (navegadores sem GPU/headless): usa o fallback CSS.
+    if (!LED.renderer.getContext()) {
       fallbackPanel();
       return;
     }
