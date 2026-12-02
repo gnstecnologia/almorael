@@ -150,7 +150,7 @@ code { font-family: var(--font-mono); font-size: 12px; color: var(--cinza); }
 
 /* ---------- 3D ---------- */
 .d3-wrap { max-width: var(--max); margin: 0 auto; display: grid; gap: 24px; }
-.d3-stage { perspective: 900px; height: 340px; }
+.d3-stage { position: relative; perspective: 900px; height: 340px; }
 .d3-panel {
   position: relative; width: min(460px, 88%); height: 62%;
   margin: 0 auto; top: 50%; transform: translateY(-50%);
@@ -174,7 +174,7 @@ code { font-family: var(--font-mono); font-size: 12px; color: var(--cinza); }
   text-align: center;
 }
 .stat strong { font-size: clamp(40px, 6vw, 60px); font-weight: 800; display: block; }
-.stat strong span { color: var(--azul); }
+.stat__plus { color: var(--azul); }
 .stat p { color: #4b5059; margin: 6px 0 0; }
 
 /* ---------- diferenciais ---------- */
@@ -225,10 +225,6 @@ code { font-family: var(--font-mono); font-size: 12px; color: var(--cinza); }
 .footer__col a:hover { color: var(--off); }
 .footer__label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; color: var(--vermelho); margin-bottom: 4px; }
 
-/* ---------- reveal ---------- */
-[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-[data-reveal].is-visible { opacity: 1; transform: none; }
-
 /* ---------- blink ---------- */
 @keyframes blink {
   0%, 100% { opacity: .25; }
@@ -250,7 +246,6 @@ code { font-family: var(--font-mono); font-size: 12px; color: var(--cinza); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] { opacity: 1; transform: none; transition: none; }
   .d3-grid span { animation: none; }
   html { scroll-behavior: auto; }
 }
