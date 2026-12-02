@@ -5,6 +5,7 @@
 
   initForm();
   initFAQ();
+  initToggles();
 
   try {
     if (window.gsap) {
@@ -117,8 +118,6 @@
       LED.group.add(LED.pixelGroups[k]);
       LED.pixelGroups[k].visible = (k === LED.activeShape);
     });
-
-    bindToggles();
 
     function resize() {
       var W = stage.clientWidth || 600;
@@ -276,7 +275,7 @@
     return 0;
   }
 
-  function bindToggles() {
+  function initToggles() {
     var toggles = document.querySelectorAll('.d3-toggle');
     toggles.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -285,10 +284,12 @@
           b.classList.toggle('is-active', b === btn);
           b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
         });
-        Object.keys(LED.pixelGroups).forEach(function (k) {
-          LED.pixelGroups[k].visible = (k === shape);
-        });
-        LED.activeShape = shape;
+        if (LED.group && LED.pixelGroups) {
+          Object.keys(LED.pixelGroups).forEach(function (k) {
+            LED.pixelGroups[k].visible = (k === shape);
+          });
+          LED.activeShape = shape;
+        }
       });
     });
   }
