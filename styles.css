@@ -51,7 +51,7 @@ h1 { font-weight: 800; letter-spacing: -0.055em; }
   border-bottom: 1px solid var(--rule);
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand img { border-radius: 12px; }
+.brand__logo { height: 40px; width: auto; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand__name { font-weight: 800; letter-spacing: .07em; font-size: 14px; }
 .brand__sub { font-family: var(--font-mono); font-size: 8px; letter-spacing: .14em; color: var(--muted); }
@@ -305,8 +305,7 @@ h1 { font-weight: 800; letter-spacing: -0.055em; }
   color: var(--muted); font-size: 14px;
 }
 .footer__brand { display: flex; align-items: center; gap: 12px; color: var(--paper); }
-.footer__brand img { border-radius: 10px; }
-.footer__brand-text { line-height: 1.25; font-weight: 700; }
+.footer__logo { height: 34px; width: auto; }
 .footer__tagline { margin: 0; line-height: 1.6; }
 .footer__col { display: grid; gap: 8px; }
 .footer__col a { text-decoration: none; }
