@@ -12,7 +12,7 @@
   <link rel="icon" href="./logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <title>Almo Rael — LED sob medida. Uma nova dimensão.</title>
 </head>
@@ -39,6 +39,10 @@
 
     <!-- HERO -->
     <section class="hero">
+      <div class="hero__orbs" aria-hidden="true">
+        <span class="orb orb--blue"></span>
+        <span class="orb orb--red"></span>
+      </div>
       <div class="hero__text">
         <p class="eyebrow">LED sob medida. Possibilidades sem limites.</p>
         <h1>Seu espaço. Sua ideia.<br /><span class="accent">Nossa tecnologia.</span></h1>
@@ -50,20 +54,23 @@
       </div>
 
       <div class="hero__media">
-        <!-- Componente de vídeo: o arquivo definitivo entra em assets/videos/hero/hero.mp4 -->
         <div class="video-frame">
-          <video class="video-frame__video" autoplay muted loop playsinline preload="metadata" poster="">
+          <video class="video-frame__video" autoplay muted loop playsinline preload="metadata" poster="./assets/videos/hero/poster.jpg">
             <source src="./assets/videos/hero/hero.mp4" type="video/mp4" />
           </video>
-          <div class="video-frame__placeholder">
-            <span class="video-frame__tag">VÍDEO DEMONSTRATIVO</span>
-            <p>Residencial indoor · outdoor · fachada · totem<br />projetos especiais · fabricação · instalação</p>
-            <code>assets/videos/hero/hero.mp4</code>
-          </div>
+          <span class="video-frame__badge">FACHADA · ESQUINA DA VIA</span>
         </div>
         <p class="hero__tagline">FABRICAMOS NO BRASIL. PENSAMOS NO SEU ESPAÇO.</p>
       </div>
     </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Home cinema</span><span class="marquee__dot">·</span><span>Piscinas &amp; lazer</span><span class="marquee__dot">·</span><span>Fachadas</span><span class="marquee__dot">·</span><span>Totens</span><span class="marquee__dot">·</span><span>Projetos especiais</span><span class="marquee__dot">·</span><span>Telas chanfradas</span><span class="marquee__dot">·</span><span>Fabricação própria</span><span class="marquee__dot">·</span><span>Instalação</span><span class="marquee__dot">·</span>
+        <span>Home cinema</span><span class="marquee__dot">·</span><span>Piscinas &amp; lazer</span><span class="marquee__dot">·</span><span>Fachadas</span><span class="marquee__dot">·</span><span>Totens</span><span class="marquee__dot">·</span><span>Projetos especiais</span><span class="marquee__dot">·</span><span>Telas chanfradas</span><span class="marquee__dot">·</span><span>Fabricação própria</span><span class="marquee__dot">·</span><span>Instalação</span><span class="marquee__dot">·</span>
+      </div>
+    </div>
 
     <!-- STATS -->
     <section class="section section--dark" id="stats">
@@ -87,8 +94,8 @@
 
       <div class="solucoes">
         <article class="card">
-          <figure class="media media--placeholder" data-label="Home cinema e área gourmet" data-path="assets/images/residencial/">
-            <span class="media__tag">imagem · aguardando material</span>
+          <figure class="media">
+            <img src="./assets/images/residencial/home-cinema.jpg" alt="Home cinema residencial com tela de LED" loading="lazy" />
           </figure>
           <div class="card__body">
             <span class="card__num">01</span>
@@ -102,8 +109,8 @@
         </article>
 
         <article class="card">
-          <figure class="media media--placeholder" data-label="Fachadas, vitrines e totens" data-path="assets/images/comercial/">
-            <span class="media__tag">imagem · aguardando material</span>
+          <figure class="media">
+            <img src="./assets/images/comercial/natuzzi.jpg" alt="Vitrine de loja com tela de LED" loading="lazy" />
           </figure>
           <div class="card__body">
             <span class="card__num">02</span>
@@ -120,8 +127,8 @@
         </article>
 
         <article class="card">
-          <figure class="media media--placeholder" data-label="Formatos especiais de LED" data-path="assets/images/projetos-especiais/">
-            <span class="media__tag">imagem · aguardando material</span>
+          <figure class="media">
+            <img src="./assets/images/projetos-especiais/museu-telas.jpg" alt="Telas de LED personalizadas" loading="lazy" />
           </figure>
           <div class="card__body">
             <span class="card__num">03</span>
@@ -147,14 +154,14 @@
       </header>
 
       <div class="gallery">
-        <figure class="tile media--placeholder" data-label="Teto de LED"><span class="media__tag">teto</span></figure>
-        <figure class="tile media--placeholder" data-label="Cubo de LED"><span class="media__tag">cubo</span></figure>
-        <figure class="tile media--placeholder" data-label="Estrutura cilíndrica (lata)"><span class="media__tag">lata</span></figure>
-        <figure class="tile media--placeholder" data-label="Aplicação em carro"><span class="media__tag">carro</span></figure>
-        <figure class="tile media--placeholder" data-label="Globo de LED"><span class="media__tag">globo</span></figure>
-        <figure class="tile media--placeholder" data-label="Telas chanfradas"><span class="media__tag">chanfrada</span></figure>
+        <figure class="tile"><img src="./assets/images/projetos-especiais/museu-cubo.jpg" alt="Cubo de LED no Museu do Amanhã" loading="lazy" /><figcaption>Cubo de LED</figcaption></figure>
+        <figure class="tile"><img src="./assets/images/projetos-especiais/museu-tunel.jpg" alt="Túnel imersivo de LED" loading="lazy" /><figcaption>Túnel imersivo</figcaption></figure>
+        <figure class="tile"><img src="./assets/images/projetos-especiais/museu-quadros.jpg" alt="Quadros de LED" loading="lazy" /><figcaption>Quadros de LED</figcaption></figure>
+        <figure class="tile"><img src="./assets/images/projetos-especiais/museu-luminarias.jpg" alt="Luminárias de LED" loading="lazy" /><figcaption>Luminárias</figcaption></figure>
+        <figure class="tile"><img src="./assets/images/projetos-especiais/chanfrada.jpg" alt="Tela de LED chanfrada" loading="lazy" /><figcaption>Chanfrada</figcaption></figure>
+        <figure class="tile"><img src="./assets/images/projetos-especiais/carro.jpg" alt="LED aplicado em carro" loading="lazy" /><figcaption>LED no carro</figcaption></figure>
       </div>
-      <p class="section__note" data-reveal>Representações conceituais — o portfólio real entra quando a equipe de marca liberar os materiais.</p>
+      <p class="section__note" data-reveal>Projetos reais da Almo Rael — Museu do Amanhã (Expo Celular50) e formatos personalizados.</p>
     </section>
 
     <!-- INTERAÇÃO 3D -->
@@ -188,31 +195,31 @@
 
       <div class="diff">
         <article class="diff__item">
-          <figure class="media media--placeholder media--small" data-label="Fabricação própria" data-path="assets/images/diferenciais/"><span class="media__tag">imagem</span></figure>
+          <figure class="media media--small"><img src="./assets/images/diferenciais/componentes.jpg" alt="Componentes e processadores de tela de LED" loading="lazy" /></figure>
           <span class="diff__num">01</span>
           <h3>Fabricação própria</h3>
           <p>Desenvolvimento e montagem dos painéis sob controle da Almo Rael, com estruturas em alumínio.</p>
         </article>
         <article class="diff__item">
-          <figure class="media media--placeholder media--small" data-label="Estrutura de fabricação" data-path="assets/images/diferenciais/"><span class="media__tag">imagem</span></figure>
+          <figure class="media media--small"><img src="./assets/images/diferenciais/solda.jpg" alt="Estrutura em solda para painel de LED" loading="lazy" /></figure>
           <span class="diff__num">02</span>
           <h3>Estrutura de fabricação</h3>
           <p>Leveza, resistência e acabamento pensados para o seu ambiente.</p>
         </article>
         <article class="diff__item">
-          <figure class="media media--placeholder media--small" data-label="Instalação" data-path="assets/images/diferenciais/"><span class="media__tag">imagem</span></figure>
+          <figure class="media media--small"><img src="./assets/images/diferenciais/instalacao.jpg" alt="Equipe realizando instalação de painel" loading="lazy" /></figure>
           <span class="diff__num">03</span>
           <h3>Instalação</h3>
           <p>Instalação, configuração de imagem e orientação de uso, com acompanhamento técnico.</p>
         </article>
         <article class="diff__item">
-          <figure class="media media--placeholder media--small" data-label="Personalização" data-path="assets/images/diferenciais/"><span class="media__tag">imagem</span></figure>
+          <figure class="media media--small"><img src="./assets/images/diferenciais/config.jpg" alt="Configuração e gerenciamento de conteúdo" loading="lazy" /></figure>
           <span class="diff__num">04</span>
           <h3>Personalização</h3>
           <p>Medidas, formato, resolução e acabamento definidos com a equipe, sob medida.</p>
         </article>
         <article class="diff__item">
-          <figure class="media media--placeholder media--small" data-label="Projetos diferenciados" data-path="assets/images/diferenciais/"><span class="media__tag">imagem</span></figure>
+          <figure class="media media--small"><img src="./assets/images/diferenciais/fabrica.jpg" alt="Painéis prontos na fábrica" loading="lazy" /></figure>
           <span class="diff__num">05</span>
           <h3>Projetos diferenciados</h3>
           <p>Módulos selecionados para brilho, qualidade de imagem e condições de uso — inclusive em um país tropical.</p>
@@ -247,8 +254,8 @@
       </header>
 
       <article class="case">
-        <figure class="media media--placeholder case__media" data-label="PUKET · BarraShopping" data-path="assets/images/cases/">
-          <span class="media__tag">imagem do projeto · aguardando material</span>
+        <figure class="media case__media">
+          <img src="./assets/images/cases/puket.jpg" alt="Banner personalizado em LED da loja PUKET no BarraShopping" loading="lazy" />
         </figure>
         <div class="case__body">
           <span class="case__brand">PUKET</span>
@@ -260,7 +267,30 @@
             <a href="https://www.instagram.com/almorael/" target="_blank" rel="noopener" class="link-arrow">Ver projetos no Instagram →</a>
             <a href="https://www.youtube.com/@almoraeltecnologiaedesign" target="_blank" rel="noopener" class="link-arrow">Conheça nosso canal →</a>
           </div>
-          <p class="section__note">Projeto informado pela Almo Rael no briefing. Fotografias serão incorporadas ao portfólio quando fornecidas.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <figure class="media case__media">
+          <img src="./assets/images/comercial/natuzzi.jpg" alt="Tela personalizada PRO indoor na loja Natuzzi Editions" loading="lazy" />
+        </figure>
+        <div class="case__body">
+          <span class="case__brand">NATUZZI EDITIONS</span>
+          <h3>Casa Shopping</h3>
+          <span class="case__type">TELA PRO INDOOR PERSONALIZADA</span>
+          <p>Display interno sob medida para valorizar o ambiente de loja e destacar a coleção da marca.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <figure class="media case__media">
+          <img src="./assets/images/projetos-especiais/museu-tunel2.jpg" alt="Telas de LED P4.0 PRO na exposição Celular50 do Museu do Amanhã" loading="lazy" />
+        </figure>
+        <div class="case__body">
+          <span class="case__brand">MUSEU DO AMANHÃ</span>
+          <h3>Expo Celular50</h3>
+          <span class="case__type">TELAS P4.0 PRO · TÚNEL, QUADROS E LUMINÁRIAS</span>
+          <p>Projeto especial com telas personalizadas — túnel imersivo, quadros e luminárias de LED — para a exposição.</p>
         </div>
       </article>
     </section>

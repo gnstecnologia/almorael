@@ -226,8 +226,8 @@
 
   function updatePixels(t) {
     var WHITE = new THREE.Color('#f2f1ed');
-    var RED = new THREE.Color('#f04438');
-    var BLUE = new THREE.Color('#214eff');
+    var RED = new THREE.Color('#D70004');
+    var BLUE = new THREE.Color('#0071D8');
     var tmp = new THREE.Color();
 
     Object.keys(LED.pixelGroups).forEach(function (k) {
