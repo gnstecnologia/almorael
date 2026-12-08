@@ -78,7 +78,7 @@ h1 { font-weight: 800; letter-spacing: -0.055em; }
   display: grid; gap: clamp(28px, 5vw, 64px);
   min-height: calc(100vh - 72px);
   padding: clamp(48px, 7vw, 96px) var(--gutter) clamp(64px, 9vw, 120px);
-  max-width: 1240px; margin: 0 auto;
+  margin: 0 auto;
 }
 .hero__text, .hero__media { position: relative; z-index: 1; }
 .hero__orbs { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
@@ -332,6 +332,7 @@ h1 { font-weight: 800; letter-spacing: -0.055em; }
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; transition: transform .7s cubic-bezier(.22,.61,.36,1);
 }
+.media .img--top { object-position: top; }
 .media:hover img, .tile:hover img { transform: scale(1.05); }
 .tile figcaption {
   position: absolute; left: 12px; bottom: 12px;
