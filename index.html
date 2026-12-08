@@ -299,73 +299,106 @@
       </div>
 
       <form class="form" id="form-orcamento" novalidate>
-        <p class="form__title">ORÇAMENTO PERSONALIZADO</p>
-        <p class="form__intro">Conte sobre o seu projeto.</p>
-
-        <label>
-          <span>Seu nome *</span>
-          <input type="text" name="name" autocomplete="name" maxlength="120" placeholder="Como podemos chamar você?" required />
-        </label>
-        <label>
-          <span>E-mail *</span>
-          <input type="email" name="email" autocomplete="email" maxlength="180" placeholder="voce@email.com" required />
-        </label>
-        <label>
-          <span>Telefone / WhatsApp *</span>
-          <input type="tel" name="phone" autocomplete="tel" maxlength="24" placeholder="(21) 99999-9999" title="Informe um telefone brasileiro válido com DDD." required />
-        </label>
-        <label>
-          <span>Seu perfil</span>
-          <select name="profile">
-            <option value="">Selecione</option>
-            <option>Cliente residencial</option>
-            <option>Empresa / comércio</option>
-            <option>Arquiteto(a) / designer</option>
-            <option>Construtora / engenharia</option>
-            <option>Outro</option>
-          </select>
-        </label>
-        <label>
-          <span>Ambiente *</span>
-          <select name="environment" required>
-            <option value="">Selecione</option>
-            <option>Interno</option>
-            <option>Externo</option>
-            <option>Interno e externo</option>
-          </select>
-        </label>
-        <div class="form__row">
-          <label>
-            <span>Altura estimada (m)</span>
-            <input type="number" name="height" min="0.1" step="0.01" placeholder="Ex.: 2,00" />
-          </label>
-          <label>
-            <span>Largura estimada (m)</span>
-            <input type="number" name="width" min="0.1" step="0.01" placeholder="Ex.: 3,50" />
-          </label>
+        <div class="form__head">
+          <p class="form__title">ORÇAMENTO PERSONALIZADO</p>
+          <p class="form__intro">Conte sobre o seu projeto.</p>
         </div>
-        <label>
-          <span>Bairro e cidade de instalação *</span>
-          <input type="text" name="location" autocomplete="address-level2" maxlength="160" placeholder="Ex.: Barra da Tijuca, Rio de Janeiro" required />
-        </label>
-        <label>
-          <span>Solução desejada</span>
-          <select name="solution">
-            <option value="">Ainda quero orientação</option>
-            <option>Tela residencial</option>
-            <option>Tela comercial</option>
-            <option>Totem / cavalete</option>
-            <option>Posto de combustíveis</option>
-            <option>Igreja / auditório</option>
-            <option>Projeto especial / solução exclusiva</option>
-          </select>
-        </label>
-        <label>
-          <span>Sua ideia</span>
-          <textarea name="message" rows="2" maxlength="2500" placeholder="Conte sobre o espaço e o que você quer realizar."></textarea>
-        </label>
 
-        <button class="btn btn--whatsapp btn--block" type="submit">Continuar no WhatsApp</button>
+        <div class="form__progress" aria-hidden="true">
+          <div class="form__bar"><span class="form__bar-fill"></span></div>
+          <div class="form__steps">
+            <span class="form__step is-active" data-step="1">1</span>
+            <span class="form__step" data-step="2">2</span>
+            <span class="form__step" data-step="3">3</span>
+          </div>
+        </div>
+
+        <div class="form__panels">
+          <fieldset class="form__panel is-active" data-panel="1">
+            <h4 class="form__panel-title">Quem é você?</h4>
+            <div class="form__grid">
+              <label>
+                <span>Seu nome *</span>
+                <input type="text" name="name" autocomplete="name" maxlength="120" placeholder="Como podemos chamar você?" required />
+              </label>
+              <label>
+                <span>E-mail *</span>
+                <input type="email" name="email" autocomplete="email" maxlength="180" placeholder="voce@email.com" required />
+              </label>
+              <label class="form__full">
+                <span>Telefone / WhatsApp *</span>
+                <input type="tel" name="phone" autocomplete="tel" maxlength="24" placeholder="(21) 99999-9999" title="Informe um telefone brasileiro válido com DDD." required />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__panel" data-panel="2">
+            <h4 class="form__panel-title">Sobre o espaço</h4>
+            <div class="form__grid">
+              <label>
+                <span>Seu perfil</span>
+                <select name="profile">
+                  <option value="">Selecione</option>
+                  <option>Cliente residencial</option>
+                  <option>Empresa / comércio</option>
+                  <option>Arquiteto(a) / designer</option>
+                  <option>Construtora / engenharia</option>
+                  <option>Outro</option>
+                </select>
+              </label>
+              <label>
+                <span>Ambiente *</span>
+                <select name="environment" required>
+                  <option value="">Selecione</option>
+                  <option>Interno</option>
+                  <option>Externo</option>
+                  <option>Interno e externo</option>
+                </select>
+              </label>
+              <label>
+                <span>Altura estimada (m)</span>
+                <input type="number" name="height" min="0.1" step="0.01" placeholder="Ex.: 2,00" />
+              </label>
+              <label>
+                <span>Largura estimada (m)</span>
+                <input type="number" name="width" min="0.1" step="0.01" placeholder="Ex.: 3,50" />
+              </label>
+              <label class="form__full">
+                <span>Bairro e cidade de instalação *</span>
+                <input type="text" name="location" autocomplete="address-level2" maxlength="160" placeholder="Ex.: Barra da Tijuca, Rio de Janeiro" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__panel" data-panel="3">
+            <h4 class="form__panel-title">A solução</h4>
+            <div class="form__grid">
+              <label class="form__full">
+                <span>Solução desejada</span>
+                <select name="solution">
+                  <option value="">Ainda quero orientação</option>
+                  <option>Tela residencial</option>
+                  <option>Tela comercial</option>
+                  <option>Totem / cavalete</option>
+                  <option>Posto de combustíveis</option>
+                  <option>Igreja / auditório</option>
+                  <option>Projeto especial / solução exclusiva</option>
+                </select>
+              </label>
+              <label class="form__full">
+                <span>Sua ideia</span>
+                <textarea name="message" rows="3" maxlength="2500" placeholder="Conte sobre o espaço e o que você quer realizar."></textarea>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form__nav">
+          <button type="button" class="form__back" hidden>← Voltar</button>
+          <button type="button" class="btn btn--primary form__next">Continuar →</button>
+          <button type="submit" class="btn btn--whatsapp form__submit" hidden><i class="fa-brands fa-whatsapp"></i> Continuar no WhatsApp</button>
+        </div>
+
         <p class="form__hint">Seus dados serão incluídos em uma mensagem. O WhatsApp será aberto para você revisar e enviar.</p>
         <p class="form__error" id="form-error" role="alert" hidden>Revise os campos obrigatórios e informe um telefone brasileiro válido com DDD.</p>
       </form>

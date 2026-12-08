@@ -89,6 +89,59 @@
     var WA = '5521999473143';
     if (!form) return;
 
+    var panels = Array.prototype.slice.call(form.querySelectorAll('.form__panel'));
+    var steps = Array.prototype.slice.call(form.querySelectorAll('.form__step'));
+    var barFill = form.querySelector('.form__bar-fill');
+    var nextBtn = form.querySelector('.form__next');
+    var backBtn = form.querySelector('.form__back');
+    var submitBtn = form.querySelector('.form__submit');
+    var total = panels.length;
+    var current = 1;
+
+    var requiredByStep = {
+      1: ['name', 'email', 'phone'],
+      2: ['environment', 'location'],
+      3: []
+    };
+
+    function fieldValid(name) {
+      var el = form.elements[name];
+      if (!el) return true;
+      var v = (el.value || '').trim();
+      if (!v) return false;
+      if (name === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (name === 'phone') { var d = v.replace(/\D/g, ''); return d.length === 10 || d.length === 11; }
+      return true;
+    }
+
+    function setStep(n) {
+      current = n;
+      panels.forEach(function (p) { p.classList.toggle('is-active', Number(p.dataset.panel) === n); });
+      steps.forEach(function (s) {
+        s.classList.toggle('is-active', Number(s.dataset.step) <= n);
+        s.classList.toggle('is-current', Number(s.dataset.step) === n);
+      });
+      barFill.style.width = ((n - 1) / (total - 1) * 100) + '%';
+      backBtn.hidden = n === 1;
+      nextBtn.hidden = n === total;
+      submitBtn.hidden = n !== total;
+    }
+
+    function validateStep(n) {
+      var names = requiredByStep[n] || [];
+      for (var i = 0; i < names.length; i++) {
+        if (!fieldValid(names[i])) { form.elements[names[i]].focus(); return false; }
+      }
+      return true;
+    }
+
+    nextBtn.addEventListener('click', function () {
+      if (validateStep(current)) { error.hidden = true; setStep(current + 1); }
+      else { error.hidden = false; }
+    });
+    backBtn.addEventListener('click', function () { error.hidden = true; setStep(current - 1); });
+    form.addEventListener('input', function () { error.hidden = true; });
+
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var data = new FormData(form);
@@ -107,7 +160,7 @@
       var digits = phone.replace(/\D/g, '');
       var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-      if (!nome || !emailOk || (digits.length !== 10 && digits.length !== 11) || !env) {
+      if (!nome || !emailOk || (digits.length !== 10 && digits.length !== 11) || !env || !location) {
         if (error) error.hidden = false;
         return;
       }
