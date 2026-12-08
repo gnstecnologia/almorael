@@ -18,6 +18,11 @@
 * { box-sizing: border-box; }
 html { scroll-padding-top: 85px; }
 body { margin: 0; overflow-x: hidden; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--blue), var(--red)); border-radius: 999px; border: 2px solid var(--ink); }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #3f63ff, #ff6a5f); }
+html { scrollbar-width: thin; scrollbar-color: var(--red) var(--ink); }
 button, input, select, textarea { font: inherit; }
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
